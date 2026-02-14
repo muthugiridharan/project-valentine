@@ -1,0 +1,227 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.valentine-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 600px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  box-sizing: border-box;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.image-container {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  /* Removed box styling for seamless floating look */
+  margin-bottom: 1.5rem;
+}
+
+.image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.main-text {
+  font-size: 1.5rem;
+  color: #c62828;
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  min-height: 80px;
+  /* Reserve space for buttons */
+}
+
+button {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-yes {
+  background-color: #ff4081;
+  color: white;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-yes:hover {
+  background-color: #f50057;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(245, 0, 87, 0.3);
+}
+
+.btn-no {
+  background-color: #e0e0e0;
+  color: #757575;
+}
+
+.btn-no:hover {
+  background-color: #d6d6d6;
+}
+
+/* Floating Hearts Animation Background */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0;
+  animation: float 6s linear infinite;
+  color: rgba(255, 64, 129, 0.2);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Success Message */
+.success-message {
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 600px) {
+  #root {
+    padding: 1rem;
+    align-items: center;
+    min-height: 100dvh;
+    height: auto;
+    overflow-y: auto;
+    /* Scroll if needed */
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .valentine-container {
+    gap: 0.8rem;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .card {
+    padding: 1.2rem;
+    height: auto;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .image-container {
+    max-width: 140px;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.2rem;
+    margin-top: 0;
+    line-height: 1.1;
+  }
+
+  .main-text {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  .buttons-container {
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: auto;
+  }
+
+  button {
+    width: 100%;
+    min-height: 42px;
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .btn-yes {
+    width: 100%;
+    min-width: unset;
+    height: auto;
+    white-space: normal;
+    word-wrap: break-word;
+    max-height: none;
+  }
+
+  .btn-no {
+    width: 100%;
+    transition: all 0.2s ease;
+  }
+}
